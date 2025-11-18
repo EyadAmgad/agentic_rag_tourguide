@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic RAG Chatbot</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Agentic RAG Chatbot</h1>
+            <p class="subtitle">Powered by LangChain, FAISS & AI</p>
+        </header>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="smart">🤖 Smart Agent</button>
+            <button class="mode-btn" data-mode="document">📄 Documents</button>
+            <button class="mode-btn" data-mode="web">🌐 Web Search</button>
+            <button class="mode-btn" data-mode="image">🖼️ Images</button>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <strong>Assistant:</strong> Hello! I'm your AI assistant. I can search documents, browse the web, and find images. How can I help you today?
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <input type="text" id="userInput" placeholder="Type your message here..." />
+                <button id="sendBtn">Send</button>
+            </div>
+        </div>
+
+        <div class="info">
+            <p><strong>Current Mode:</strong> <span id="currentMode">Smart Agent</span></p>
+            <p class="mode-description" id="modeDescription">
+                Agent automatically chooses the best tools for your query.
+            </p>
+        </div>
+    </div>
+
+    <script src="{% static 'js/chat.js' %}"></script>
+</body>
+</html>
