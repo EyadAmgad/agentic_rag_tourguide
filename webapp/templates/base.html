@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pharaoh AI - Your Egyptian Tour Guide{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Ankh.svg/32px-Ankh.svg.png" type="image/png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/chat.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <!-- Egyptian Border Top -->
+    <div class="egyptian-border top"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'index' %}" class="logo">
+                <span class="logo-hieroglyph">𓂀</span>
+                <span class="logo-text">Pharaoh AI</span>
+            </a>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="{% url 'index' %}" class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+                    <i class="fas fa-home"></i> Home
+                </a></li>
+                <li><a href="{% url 'explore' %}" class="{% if request.resolver_match.url_name == 'explore' %}active{% endif %}">
+                    <i class="fas fa-book-open"></i> Explore
+                </a></li>
+                <li><a href="{% url 'chat_page' %}" class="{% if request.resolver_match.url_name == 'chat_page' %}active{% endif %}">
+                    <i class="fas fa-comments"></i> Chat
+                </a></li>
+                <li><a href="{% url 'virtual_tour' %}" class="{% if request.resolver_match.url_name == 'virtual_tour' %}active{% endif %}">
+                    <i class="fas fa-map-marked-alt"></i> Virtual Tour
+                </a></li>
+                <li><a href="{% url 'notebook' %}" class="{% if request.resolver_match.url_name == 'notebook' %}active{% endif %}">
+                    <i class="fas fa-book"></i> Notebook
+                </a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header">
+            <span class="logo-hieroglyph">𓂀</span>
+            <span class="logo-text">Pharaoh AI</span>
+            <button class="drawer-close" id="drawer-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="drawer-links">
+            <li><a href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="{% url 'explore' %}"><i class="fas fa-book-open"></i> Explore Egypt</a></li>
+            <li><a href="{% url 'chat_page' %}"><i class="fas fa-comments"></i> Ask Pharaoh</a></li>
+            <li><a href="{% url 'virtual_tour' %}"><i class="fas fa-map-marked-alt"></i> Virtual Tour</a></li>
+            <li><a href="{% url 'notebook' %}"><i class="fas fa-book"></i> My Notebook</a></li>
+        </ul>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><span class="hieroglyph">𓂀</span> Pharaoh AI</h4>
+                <p>Your intelligent guide to the wonders of Ancient Egypt. Powered by RAG technology for accurate, sourced information.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'explore' %}">Explore Egypt</a></li>
+                    <li><a href="{% url 'chat_page' %}">Ask Questions</a></li>
+                    <li><a href="{% url 'virtual_tour' %}">Virtual Tour</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Topics</h4>
+                <ul>
+                    <li><a href="{% url 'explore' %}?topic=dynasties">Dynasties</a></li>
+                    <li><a href="{% url 'explore' %}?topic=mythology">Mythology</a></li>
+                    <li><a href="{% url 'explore' %}?topic=architecture">Architecture</a></li>
+                    <li><a href="{% url 'explore' %}?topic=daily-life">Daily Life</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="hieroglyph-border">𓋴𓏏𓍯𓊖 𓂀 𓃭 𓆣 𓇳 𓏤 𓃹 𓅃 𓆙 𓋴𓏏𓍯𓊖</div>
+            <p>&copy; 2025 Pharaoh AI Tour Guide | Powered by RAG Technology</p>
+        </div>
+    </footer>
+    
+    <!-- Floating Chat Button (when not on chat page) -->
+    {% if request.resolver_match.url_name != 'chat_page' %}
+    <a href="{% url 'chat_page' %}" class="floating-chat-btn" aria-label="Open Chat">
+        <span class="chat-icon">𓂀</span>
+        <span class="chat-tooltip">Ask Pharaoh</span>
+    </a>
+    {% endif %}
+    
+    <!-- Egyptian Border Bottom -->
+    <div class="egyptian-border bottom"></div>
+    
+    <!-- Scripts -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

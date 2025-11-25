@@ -1,0 +1,301 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Travel Notebook - Pharaoh AI{% endblock %}
+
+{% block content %}
+<section class="notebook-page">
+    <!-- Hero -->
+    <div class="notebook-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hieroglyph-decoration">𓏛 𓂝 𓎡 𓇋</div>
+            <h1>My Travel <span class="gold-text">Notebook</span></h1>
+            <p>Your personal collection of Egyptian discoveries and insights</p>
+        </div>
+    </div>
+    
+    <div class="notebook-layout">
+        <div class="container">
+            <div class="notebook-grid">
+                <!-- Sidebar / Filters -->
+                <aside class="notebook-sidebar">
+                    <div class="sidebar-section">
+                        <h4><i class="fas fa-filter"></i> Filter by Type</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" checked data-filter="all">
+                                <span class="checkmark"></span>
+                                All Items
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" checked data-filter="insight">
+                                <span class="checkmark"></span>
+                                <i class="fas fa-lightbulb"></i> AI Insights
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" checked data-filter="site">
+                                <span class="checkmark"></span>
+                                <i class="fas fa-map-marker-alt"></i> Sites
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" checked data-filter="image">
+                                <span class="checkmark"></span>
+                                <i class="fas fa-image"></i> Images
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" checked data-filter="note">
+                                <span class="checkmark"></span>
+                                <i class="fas fa-sticky-note"></i> Notes
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h4><i class="fas fa-sort"></i> Sort By</h4>
+                        <select class="sort-select" id="sort-select">
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="type">By Type</option>
+                            <option value="alpha">Alphabetical</option>
+                        </select>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h4><i class="fas fa-search"></i> Search</h4>
+                        <input type="text" class="search-input" id="notebook-search" placeholder="Search your notes...">
+                    </div>
+                    
+                    <div class="sidebar-actions">
+                        <button class="btn btn-gold btn-block" id="add-note-btn">
+                            <i class="fas fa-plus"></i> Add Note
+                        </button>
+                        <button class="btn btn-outline btn-block" id="export-pdf-btn">
+                            <i class="fas fa-file-pdf"></i> Export PDF
+                        </button>
+                    </div>
+                </aside>
+                
+                <!-- Main Content -->
+                <main class="notebook-main">
+                    <!-- Stats Dashboard -->
+                    <div class="notebook-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-question-circle"></i></div>
+                            <div class="stat-value" id="stat-questions">0</div>
+                            <div class="stat-label">Questions Asked</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="stat-value" id="stat-sites">0</div>
+                            <div class="stat-label">Sites Explored</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-book"></i></div>
+                            <div class="stat-value" id="stat-topics">0</div>
+                            <div class="stat-label">Topics Learned</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-bookmark"></i></div>
+                            <div class="stat-value" id="stat-saved">0</div>
+                            <div class="stat-label">Items Saved</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Section -->
+                    <div class="progress-section">
+                        <h3><i class="fas fa-trophy"></i> Your Exploration Progress</h3>
+                        <div class="progress-bars">
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span>Dynasties Explored</span>
+                                    <span class="progress-percent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span>Sites Visited</span>
+                                    <span class="progress-percent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span>Topics Mastered</span>
+                                    <span class="progress-percent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="explorer-rank">
+                            <span class="rank-badge">🌱</span>
+                            <span class="rank-title">Curious Traveler</span>
+                            <p>Keep exploring to unlock new achievements!</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Saved Items -->
+                    <div class="saved-items-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-bookmark"></i> Saved Items</h3>
+                            <span class="item-count" id="item-count">0 items</span>
+                        </div>
+                        
+                        <div class="saved-items" id="saved-items">
+                            <!-- Empty State -->
+                            <div class="empty-state" id="empty-state">
+                                <div class="empty-icon">📜</div>
+                                <h4>Your papyrus awaits!</h4>
+                                <p>Save interesting discoveries from your conversations to build your personal collection.</p>
+                                <a href="{% url 'chat_page' %}" class="btn btn-gold">
+                                    <i class="fas fa-comments"></i> Start Exploring
+                                </a>
+                            </div>
+                            
+                            <!-- Sample saved items (will be populated dynamically) -->
+                        </div>
+                    </div>
+                    
+                    <!-- Achievements Section -->
+                    <div class="achievements-section">
+                        <h3><i class="fas fa-medal"></i> Achievements</h3>
+                        <div class="achievements-grid">
+                            <div class="achievement locked">
+                                <div class="achievement-icon">🏺</div>
+                                <div class="achievement-info">
+                                    <h4>Curious Scribe</h4>
+                                    <p>Ask 10 questions</p>
+                                </div>
+                                <div class="achievement-progress">0/10</div>
+                            </div>
+                            <div class="achievement locked">
+                                <div class="achievement-icon">🔱</div>
+                                <div class="achievement-info">
+                                    <h4>Pyramid Scholar</h4>
+                                    <p>Learn about all major pyramids</p>
+                                </div>
+                                <div class="achievement-progress">0/5</div>
+                            </div>
+                            <div class="achievement locked">
+                                <div class="achievement-icon">⚱️</div>
+                                <div class="achievement-info">
+                                    <h4>Pharaoh's Keeper</h4>
+                                    <p>Save 20 items to notebook</p>
+                                </div>
+                                <div class="achievement-progress">0/20</div>
+                            </div>
+                            <div class="achievement locked">
+                                <div class="achievement-icon">🗝️</div>
+                                <div class="achievement-info">
+                                    <h4>Temple Explorer</h4>
+                                    <p>Visit 5 virtual tour sites</p>
+                                </div>
+                                <div class="achievement-progress">0/5</div>
+                            </div>
+                            <div class="achievement locked">
+                                <div class="achievement-icon">🌙</div>
+                                <div class="achievement-info">
+                                    <h4>Mythology Master</h4>
+                                    <p>Learn about 10 Egyptian gods</p>
+                                </div>
+                                <div class="achievement-progress">0/10</div>
+                            </div>
+                            <div class="achievement locked">
+                                <div class="achievement-icon">👑</div>
+                                <div class="achievement-info">
+                                    <h4>Golden Ankh</h4>
+                                    <p>Unlock all achievements</p>
+                                </div>
+                                <div class="achievement-progress">0/5</div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add Note Modal -->
+<div class="note-modal hidden" id="note-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-sticky-note"></i> Add New Note</h3>
+            <button class="modal-close" id="note-modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="note-title">Title</label>
+                <input type="text" id="note-title" placeholder="Enter a title for your note">
+            </div>
+            <div class="form-group">
+                <label for="note-content">Content</label>
+                <textarea id="note-content" rows="6" placeholder="Write your thoughts, observations, or travel plans..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <div class="category-buttons">
+                    <button class="cat-btn active" data-category="note">
+                        <i class="fas fa-sticky-note"></i> Note
+                    </button>
+                    <button class="cat-btn" data-category="site">
+                        <i class="fas fa-map-marker-alt"></i> Site
+                    </button>
+                    <button class="cat-btn" data-category="plan">
+                        <i class="fas fa-calendar"></i> Travel Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="note-cancel">Cancel</button>
+            <button class="btn btn-gold" id="note-save">
+                <i class="fas fa-save"></i> Save Note
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Item Modal -->
+<div class="edit-modal hidden" id="edit-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-edit"></i> Edit Item</h3>
+            <button class="modal-close" id="edit-modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="edit-title">Title</label>
+                <input type="text" id="edit-title">
+            </div>
+            <div class="form-group">
+                <label for="edit-notes">Notes</label>
+                <textarea id="edit-notes" rows="4"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="edit-cancel">Cancel</button>
+            <button class="btn btn-gold" id="edit-save">
+                <i class="fas fa-save"></i> Save Changes
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/notebook.js' %}"></script>
+{% endblock %}

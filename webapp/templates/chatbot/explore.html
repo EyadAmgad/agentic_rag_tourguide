@@ -1,0 +1,517 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Explore Egypt - Learn About Ancient Civilization{% endblock %}
+
+{% block content %}
+<section class="explore-page">
+    <!-- Hero -->
+    <div class="explore-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hieroglyph-decoration">𓏛 𓂝 𓃭 𓆣 𓏛</div>
+            <h1>Explore <span class="gold-text">Ancient Egypt</span></h1>
+            <p>Journey through 5,000 years of pharaohs, pyramids, and profound mysteries</p>
+        </div>
+    </div>
+    
+    <!-- Topics Navigation -->
+    <div class="topics-nav">
+        <div class="container">
+            <div class="topics-tabs" id="topics-tabs">
+                <button class="tab-btn active" data-topic="dynasties">
+                    <i class="fas fa-crown"></i>
+                    <span>Dynasties</span>
+                </button>
+                <button class="tab-btn" data-topic="architecture">
+                    <i class="fas fa-monument"></i>
+                    <span>Architecture</span>
+                </button>
+                <button class="tab-btn" data-topic="mythology">
+                    <i class="fas fa-sun"></i>
+                    <span>Mythology</span>
+                </button>
+                <button class="tab-btn" data-topic="daily-life">
+                    <i class="fas fa-home"></i>
+                    <span>Daily Life</span>
+                </button>
+                <button class="tab-btn" data-topic="art">
+                    <i class="fas fa-palette"></i>
+                    <span>Art & Writing</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Content Sections -->
+    <div class="explore-content">
+        <div class="container">
+            
+            <!-- Dynasties Section -->
+            <div class="topic-section active" id="dynasties">
+                <div class="section-intro">
+                    <h2><span class="hieroglyph">𓂋</span> Egyptian Dynasties</h2>
+                    <p>Explore the timeline of ancient Egypt's rulers, from the Old Kingdom to the Ptolemaic period</p>
+                </div>
+                
+                <!-- Timeline -->
+                <div class="timeline">
+                    <div class="timeline-era" data-era="old-kingdom">
+                        <div class="era-marker">
+                            <span class="era-dot"></span>
+                            <span class="era-date">2686 - 2181 BCE</span>
+                        </div>
+                        <div class="era-content">
+                            <h3>Old Kingdom</h3>
+                            <p>The "Age of the Pyramids" - when the Great Pyramid of Giza was built</p>
+                            <div class="era-highlights">
+                                <span class="highlight"><i class="fas fa-pyramid"></i> Pyramids Built</span>
+                                <span class="highlight"><i class="fas fa-crown"></i> Dynasties 3-6</span>
+                            </div>
+                            <a href="{% url 'chat_page' %}?q=Tell me about the Old Kingdom of Egypt" class="btn btn-sm btn-gold">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-era" data-era="middle-kingdom">
+                        <div class="era-marker">
+                            <span class="era-dot"></span>
+                            <span class="era-date">2055 - 1650 BCE</span>
+                        </div>
+                        <div class="era-content">
+                            <h3>Middle Kingdom</h3>
+                            <p>The "Classical Age" - a period of cultural flourishing and expansion</p>
+                            <div class="era-highlights">
+                                <span class="highlight"><i class="fas fa-book"></i> Literature Golden Age</span>
+                                <span class="highlight"><i class="fas fa-crown"></i> Dynasties 11-14</span>
+                            </div>
+                            <a href="{% url 'chat_page' %}?q=Tell me about the Middle Kingdom of Egypt" class="btn btn-sm btn-gold">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-era" data-era="new-kingdom">
+                        <div class="era-marker">
+                            <span class="era-dot"></span>
+                            <span class="era-date">1550 - 1069 BCE</span>
+                        </div>
+                        <div class="era-content">
+                            <h3>New Kingdom</h3>
+                            <p>Egypt's imperial age - featuring Tutankhamun, Ramesses II, and Hatshepsut</p>
+                            <div class="era-highlights">
+                                <span class="highlight"><i class="fas fa-globe"></i> Empire Expansion</span>
+                                <span class="highlight"><i class="fas fa-crown"></i> Dynasties 18-20</span>
+                            </div>
+                            <a href="{% url 'chat_page' %}?q=Tell me about the New Kingdom pharaohs" class="btn btn-sm btn-gold">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-era" data-era="ptolemaic">
+                        <div class="era-marker">
+                            <span class="era-dot"></span>
+                            <span class="era-date">332 - 30 BCE</span>
+                        </div>
+                        <div class="era-content">
+                            <h3>Ptolemaic Period</h3>
+                            <p>Greek rule of Egypt - ending with Cleopatra VII</p>
+                            <div class="era-highlights">
+                                <span class="highlight"><i class="fas fa-landmark"></i> Alexandria</span>
+                                <span class="highlight"><i class="fas fa-female"></i> Cleopatra</span>
+                            </div>
+                            <a href="{% url 'chat_page' %}?q=Tell me about Cleopatra and the Ptolemaic period" class="btn btn-sm btn-gold">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Famous Pharaohs Grid -->
+                <div class="pharaohs-section">
+                    <h3>Famous Pharaohs</h3>
+                    <div class="pharaohs-grid">
+                        <div class="pharaoh-card">
+                            <div class="pharaoh-image">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Khufu_face.jpg/200px-Khufu_face.jpg" 
+                                     alt="Khufu" loading="lazy">
+                            </div>
+                            <h4>Khufu</h4>
+                            <p>Builder of the Great Pyramid</p>
+                            <span class="pharaoh-era">Old Kingdom</span>
+                        </div>
+                        <div class="pharaoh-card">
+                            <div class="pharaoh-image">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Hatshepsut-CollossalGraniteSphinx02_MetropolitanMuseum.png/200px-Hatshepsut-CollosalGraniteSphinx02_MetropolitanMuseum.png" 
+                                     alt="Hatshepsut" loading="lazy">
+                            </div>
+                            <h4>Hatshepsut</h4>
+                            <p>Egypt's Most Powerful Queen</p>
+                            <span class="pharaoh-era">New Kingdom</span>
+                        </div>
+                        <div class="pharaoh-card">
+                            <div class="pharaoh-image">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/CairoEgMuseumTaworworWorWorworWorWorWorWorWorworWorWorWorWorWorworWorWorWorwoTutworworWorworworWorkWorWorWorWorWorworkWorWorkWorkWorWorWorWorWorkRWorkRworkRworkRRamesesII.jpg/200px-CairoEgMuseumTaworworWorWorworWorWorWorWorWorworWorWorWorWorWorworWorWorWorwoTutworworWorworworWorkWorWorWorWorWorworkWorWorkWorkWorWorWorWorWorkRWorkRworkRworkRRamesesII.jpg" 
+                                     alt="Ramesses II" loading="lazy"
+                                     onerror="this.src='https://images.unsplash.com/photo-1568322503432-32096e8396f1?w=200&h=200&fit=crop'">
+                            </div>
+                            <h4>Ramesses II</h4>
+                            <p>The Great Builder</p>
+                            <span class="pharaoh-era">New Kingdom</span>
+                        </div>
+                        <div class="pharaoh-card">
+                            <div class="pharaoh-image">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Tutankhamon_-_Pair_statue.jpg/200px-Tutankhamon_-_Pair_statue.jpg" 
+                                     alt="Tutankhamun" loading="lazy"
+                                     onerror="this.src='https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=200&h=200&fit=crop'">
+                            </div>
+                            <h4>Tutankhamun</h4>
+                            <p>The Boy King</p>
+                            <span class="pharaoh-era">New Kingdom</span>
+                        </div>
+                        <div class="pharaoh-card">
+                            <div class="pharaoh-image">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Kleopatra-VII.-Altes-Museum-Berlin1.jpg/200px-Kleopatra-VII.-Altes-Museum-Berlin1.jpg" 
+                                     alt="Cleopatra VII" loading="lazy">
+                            </div>
+                            <h4>Cleopatra VII</h4>
+                            <p>Last Pharaoh of Egypt</p>
+                            <span class="pharaoh-era">Ptolemaic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Architecture Section -->
+            <div class="topic-section" id="architecture">
+                <div class="section-intro">
+                    <h2><span class="hieroglyph">𓉐</span> Architecture</h2>
+                    <p>Marvel at the engineering genius behind pyramids, temples, and tombs</p>
+                </div>
+                
+                <div class="architecture-grid">
+                    <div class="arch-card large">
+                        <div class="arch-image">
+                            <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=800&h=500&fit=crop" 
+                                 alt="Pyramids" loading="lazy">
+                        </div>
+                        <div class="arch-content">
+                            <h3>Pyramids</h3>
+                            <p>Monumental tombs built to ensure pharaohs' journey to the afterlife. The Great Pyramid of Giza contains over 2 million stone blocks.</p>
+                            <a href="{% url 'chat_page' %}?q=How were the Egyptian pyramids constructed?" class="btn btn-gold">
+                                <i class="fas fa-robot"></i> Learn More
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-card">
+                        <div class="arch-image">
+                            <img src="https://images.unsplash.com/photo-1568322503432-32096e8396f1?w=400&h=300&fit=crop" 
+                                 alt="Temples" loading="lazy">
+                        </div>
+                        <div class="arch-content">
+                            <h3>Temples</h3>
+                            <p>Sacred spaces for worshipping gods, featuring massive columns and detailed reliefs.</p>
+                            <a href="{% url 'chat_page' %}?q=Tell me about Egyptian temple architecture" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-card">
+                        <div class="arch-image">
+                            <img src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=400&h=300&fit=crop" 
+                                 alt="Tombs" loading="lazy">
+                        </div>
+                        <div class="arch-content">
+                            <h3>Royal Tombs</h3>
+                            <p>Elaborate underground chambers in the Valley of the Kings, decorated with spells for the afterlife.</p>
+                            <a href="{% url 'chat_page' %}?q=What were Egyptian royal tombs like?" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-card">
+                        <div class="arch-image">
+                            <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=400&h=300&fit=crop" 
+                                 alt="Sphinx" loading="lazy">
+                        </div>
+                        <div class="arch-content">
+                            <h3>Sphinxes & Statues</h3>
+                            <p>Colossal stone sculptures serving as guardians and representations of royal power.</p>
+                            <a href="{% url 'chat_page' %}?q=Tell me about Egyptian sphinxes and colossal statues" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mythology Section -->
+            <div class="topic-section" id="mythology">
+                <div class="section-intro">
+                    <h2><span class="hieroglyph">𓁿</span> Gods & Mythology</h2>
+                    <p>Discover the divine pantheon and cosmic beliefs of ancient Egypt</p>
+                </div>
+                
+                <div class="gods-grid">
+                    <div class="god-card">
+                        <div class="god-icon">☀️</div>
+                        <h3>Ra</h3>
+                        <p>Sun God, King of the Gods</p>
+                        <span class="god-domain">Sun, Creation, Life</span>
+                    </div>
+                    <div class="god-card">
+                        <div class="god-icon">🦅</div>
+                        <h3>Horus</h3>
+                        <p>God of the Sky and Kingship</p>
+                        <span class="god-domain">Sky, Protection, War</span>
+                    </div>
+                    <div class="god-card">
+                        <div class="god-icon">⚖️</div>
+                        <h3>Osiris</h3>
+                        <p>God of the Underworld</p>
+                        <span class="god-domain">Death, Resurrection, Fertility</span>
+                    </div>
+                    <div class="god-card">
+                        <div class="god-icon">🌙</div>
+                        <h3>Isis</h3>
+                        <p>Goddess of Magic</p>
+                        <span class="god-domain">Magic, Motherhood, Wisdom</span>
+                    </div>
+                    <div class="god-card">
+                        <div class="god-icon">🐺</div>
+                        <h3>Anubis</h3>
+                        <p>God of Mummification</p>
+                        <span class="god-domain">Death, Embalming, Afterlife</span>
+                    </div>
+                    <div class="god-card">
+                        <div class="god-icon">🦁</div>
+                        <h3>Sekhmet</h3>
+                        <p>Goddess of War</p>
+                        <span class="god-domain">War, Healing, Sun</span>
+                    </div>
+                    <div class="god-card">
+                        <div class="god-icon">📝</div>
+                        <h3>Thoth</h3>
+                        <p>God of Wisdom</p>
+                        <span class="god-domain">Writing, Knowledge, Moon</span>
+                    </div>
+                    <div class="god-card">
+                        <div class="god-icon">🐱</div>
+                        <h3>Bastet</h3>
+                        <p>Goddess of Home</p>
+                        <span class="god-domain">Cats, Protection, Joy</span>
+                    </div>
+                </div>
+                
+                <div class="mythology-cta">
+                    <a href="{% url 'chat_page' %}?q=Tell me about Egyptian gods and their roles" class="btn btn-primary btn-lg">
+                        <i class="fas fa-robot"></i> Ask About Egyptian Gods
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Daily Life Section -->
+            <div class="topic-section" id="daily-life">
+                <div class="section-intro">
+                    <h2><span class="hieroglyph">𓏠</span> Daily Life</h2>
+                    <p>Discover how ordinary Egyptians lived, worked, and celebrated</p>
+                </div>
+                
+                <div class="life-aspects">
+                    <div class="life-card">
+                        <div class="life-icon"><i class="fas fa-utensils"></i></div>
+                        <h3>Food & Drink</h3>
+                        <p>Bread, beer, and the bounty of the Nile. Discover what ancient Egyptians ate and how they prepared their meals.</p>
+                        <a href="{% url 'chat_page' %}?q=What did ancient Egyptians eat and drink?" class="learn-link">
+                            Learn more <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="life-card">
+                        <div class="life-icon"><i class="fas fa-tshirt"></i></div>
+                        <h3>Clothing & Fashion</h3>
+                        <p>Linen garments, jewelry, and cosmetics. Fashion was important to all social classes in Egypt.</p>
+                        <a href="{% url 'chat_page' %}?q=What did ancient Egyptians wear?" class="learn-link">
+                            Learn more <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="life-card">
+                        <div class="life-icon"><i class="fas fa-home"></i></div>
+                        <h3>Houses & Homes</h3>
+                        <p>From mud-brick houses to grand estates, housing varied greatly by social status.</p>
+                        <a href="{% url 'chat_page' %}?q=What were Egyptian houses like?" class="learn-link">
+                            Learn more <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="life-card">
+                        <div class="life-icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>Work & Professions</h3>
+                        <p>Scribes, farmers, craftsmen, and priests. Explore the jobs that kept Egypt running.</p>
+                        <a href="{% url 'chat_page' %}?q=What jobs did ancient Egyptians have?" class="learn-link">
+                            Learn more <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="life-card">
+                        <div class="life-icon"><i class="fas fa-gamepad"></i></div>
+                        <h3>Games & Entertainment</h3>
+                        <p>Board games, music, and festivals. Egyptians knew how to have fun!</p>
+                        <a href="{% url 'chat_page' %}?q=What games did ancient Egyptians play?" class="learn-link">
+                            Learn more <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="life-card">
+                        <div class="life-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Family & Marriage</h3>
+                        <p>Family was central to Egyptian society. Learn about marriage customs and childhood.</p>
+                        <a href="{% url 'chat_page' %}?q=What was family life like in ancient Egypt?" class="learn-link">
+                            Learn more <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Art & Writing Section -->
+            <div class="topic-section" id="art">
+                <div class="section-intro">
+                    <h2><span class="hieroglyph">𓏛</span> Art & Writing</h2>
+                    <p>Explore hieroglyphics, paintings, and the artistic legacy of ancient Egypt</p>
+                </div>
+                
+                <div class="art-showcase">
+                    <div class="hieroglyph-lesson">
+                        <h3>Learn Hieroglyphics</h3>
+                        <div class="hieroglyph-examples">
+                            <div class="hiero-item">
+                                <span class="hiero-char">𓂀</span>
+                                <span class="hiero-meaning">Eye of Horus</span>
+                            </div>
+                            <div class="hiero-item">
+                                <span class="hiero-char">𓋹</span>
+                                <span class="hiero-meaning">Ankh (Life)</span>
+                            </div>
+                            <div class="hiero-item">
+                                <span class="hiero-char">𓃭</span>
+                                <span class="hiero-meaning">Lion</span>
+                            </div>
+                            <div class="hiero-item">
+                                <span class="hiero-char">𓆣</span>
+                                <span class="hiero-meaning">Scarab</span>
+                            </div>
+                            <div class="hiero-item">
+                                <span class="hiero-char">𓇳</span>
+                                <span class="hiero-meaning">Sun</span>
+                            </div>
+                            <div class="hiero-item">
+                                <span class="hiero-char">𓅃</span>
+                                <span class="hiero-meaning">Falcon</span>
+                            </div>
+                        </div>
+                        <a href="{% url 'chat_page' %}?q=Teach me about Egyptian hieroglyphics" class="btn btn-gold">
+                            <i class="fas fa-robot"></i> Learn to Read Hieroglyphics
+                        </a>
+                    </div>
+                    
+                    <div class="art-cards">
+                        <div class="art-card">
+                            <h4>Tomb Paintings</h4>
+                            <p>Vibrant scenes depicting daily life, religious rituals, and the journey to the afterlife.</p>
+                            <a href="{% url 'chat_page' %}?q=Tell me about Egyptian tomb paintings" class="art-link">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="art-card">
+                            <h4>Sculpture</h4>
+                            <p>From colossal statues to delicate figurines, Egyptian sculptors were master craftsmen.</p>
+                            <a href="{% url 'chat_page' %}?q=Tell me about Egyptian sculpture and statues" class="art-link">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="art-card">
+                            <h4>Jewelry</h4>
+                            <p>Gold, lapis lazuli, and turquoise adorned pharaohs and commoners alike.</p>
+                            <a href="{% url 'chat_page' %}?q=Tell me about ancient Egyptian jewelry" class="art-link">
+                                Explore <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Learning Paths Section -->
+    <section class="learning-paths">
+        <div class="container">
+            <div class="section-header">
+                <div class="hieroglyph-line">𓎡𓇋𓂋</div>
+                <h2>Learning <span class="gold-text">Paths</span></h2>
+                <p>Choose your journey through Egyptian history</p>
+            </div>
+            
+            <div class="paths-grid">
+                <div class="path-card beginner">
+                    <div class="path-badge">Beginner</div>
+                    <div class="path-icon">🌱</div>
+                    <h3>Introduction to Egypt</h3>
+                    <p>Perfect for newcomers. Cover the basics of Egyptian civilization in bite-sized lessons.</p>
+                    <ul class="path-topics">
+                        <li>What made Egypt special?</li>
+                        <li>The Nile River's importance</li>
+                        <li>Basic timeline overview</li>
+                        <li>Famous monuments</li>
+                    </ul>
+                    <a href="{% url 'chat_page' %}?q=I'm new to Egyptian history. Give me a beginner's introduction." class="btn btn-gold">
+                        Start Path
+                    </a>
+                </div>
+                
+                <div class="path-card intermediate">
+                    <div class="path-badge">Intermediate</div>
+                    <div class="path-icon">📚</div>
+                    <h3>Deep Dive Exploration</h3>
+                    <p>For those who know the basics and want to explore specific topics in depth.</p>
+                    <ul class="path-topics">
+                        <li>Detailed dynasty histories</li>
+                        <li>Religious practices</li>
+                        <li>Building techniques</li>
+                        <li>Trade and economy</li>
+                    </ul>
+                    <a href="{% url 'chat_page' %}?q=I want to learn about Egyptian dynasties in detail" class="btn btn-gold">
+                        Start Path
+                    </a>
+                </div>
+                
+                <div class="path-card expert">
+                    <div class="path-badge">Expert</div>
+                    <div class="path-icon">🎓</div>
+                    <h3>Scholarly Research</h3>
+                    <p>Academic-level exploration with primary sources and scholarly debates.</p>
+                    <ul class="path-topics">
+                        <li>Archaeological discoveries</li>
+                        <li>Historiographical debates</li>
+                        <li>Primary source analysis</li>
+                        <li>Recent research findings</li>
+                    </ul>
+                    <a href="{% url 'chat_page' %}?q=Tell me about recent archaeological discoveries in Egypt" class="btn btn-gold">
+                        Start Path
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/explore.js' %}"></script>
+{% endblock %}

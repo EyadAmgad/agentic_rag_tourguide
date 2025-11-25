@@ -3,46 +3,445 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agentic RAG Chatbot</title>
+    <title>Egyptian Legacy - AI Tour Guide</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🤖 Agentic RAG Chatbot</h1>
-            <p class="subtitle">Powered by LangChain, FAISS & AI</p>
-        </header>
+    <!-- Decorative Egyptian Pattern Top -->
+    <div class="egyptian-border top"></div>
 
-        <div class="mode-selector">
-            <button class="mode-btn active" data-mode="smart">🤖 Smart Agent</button>
-            <button class="mode-btn" data-mode="document">📄 Documents</button>
-            <button class="mode-btn" data-mode="web">🌐 Web Search</button>
-            <button class="mode-btn" data-mode="image">🖼️ Images</button>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Ankh.svg/100px-Ankh.svg.png" alt="Ankh" class="logo-icon">
+                <span class="logo-text">Egyptian Legacy</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#destinations"><i class="fas fa-map-marker-alt"></i> Destinations</a></li>
+                <li><a href="#chat"><i class="fas fa-comments"></i> AI Guide</a></li>
+                <li><a href="#gallery"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+            </ul>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
         </div>
+    </nav>
 
-        <div class="chat-container">
-            <div class="chat-messages" id="chatMessages">
-                <div class="message bot-message">
-                    <div class="message-content">
-                        <strong>Assistant:</strong> Hello! I'm your AI assistant. I can search documents, browse the web, and find images. How can I help you today?
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hieroglyph-decoration">𓂀 𓃭 𓆣 𓇳 𓏤</div>
+            <h1 class="hero-title">Discover the Wonders of <span class="gold-text">Ancient Egypt</span></h1>
+            <p class="hero-subtitle">Your AI-Powered Personal Tour Guide to the Land of Pharaohs</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">5000+</span>
+                    <span class="stat-label">Years of History</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Monuments</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">AI Support</span>
+                </div>
+            </div>
+            <a href="#chat" class="cta-button">
+                <i class="fas fa-compass"></i> Start Your Journey
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations">
+        <div class="section-header">
+            <div class="hieroglyph-line">𓋴𓏏𓍯𓊖</div>
+            <h2>Iconic <span class="gold-text">Destinations</span></h2>
+            <p>Explore the most magnificent ancient sites in Egypt</p>
+        </div>
+        <div class="destinations-grid">
+            <div class="destination-card" data-location="pyramids">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=400&h=300&fit=crop" alt="Pyramids of Giza">
+                    <div class="card-overlay">
+                        <span class="location-tag"><i class="fas fa-map-pin"></i> Giza</span>
                     </div>
+                </div>
+                <div class="card-content">
+                    <h3>Pyramids of Giza</h3>
+                    <p>The last remaining wonder of the ancient world</p>
+                    <button class="ask-guide-btn" data-query="Tell me about the Pyramids of Giza">
+                        <i class="fas fa-robot"></i> Ask AI Guide
+                    </button>
+                </div>
+            </div>
+            <div class="destination-card" data-location="luxor">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1568322503432-32096e8396f1?w=400&h=300&fit=crop" alt="Luxor Temple">
+                    <div class="card-overlay">
+                        <span class="location-tag"><i class="fas fa-map-pin"></i> Luxor</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Luxor Temple</h3>
+                    <p>Ancient Thebes' magnificent temple complex</p>
+                    <button class="ask-guide-btn" data-query="Tell me about Luxor Temple">
+                        <i class="fas fa-robot"></i> Ask AI Guide
+                    </button>
+                </div>
+            </div>
+            <div class="destination-card" data-location="karnak">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1600000220528-9ad2c25307f1?w=400&h=300&fit=crop" alt="Karnak Temple">
+                    <div class="card-overlay">
+                        <span class="location-tag"><i class="fas fa-map-pin"></i> Karnak</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Karnak Temple</h3>
+                    <p>The largest religious building ever constructed</p>
+                    <button class="ask-guide-btn" data-query="Tell me about Karnak Temple">
+                        <i class="fas fa-robot"></i> Ask AI Guide
+                    </button>
+                </div>
+            </div>
+            <div class="destination-card" data-location="abu-simbel">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=400&h=300&fit=crop" alt="Abu Simbel">
+                    <div class="card-overlay">
+                        <span class="location-tag"><i class="fas fa-map-pin"></i> Aswan</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Abu Simbel</h3>
+                    <p>Ramesses II's rock-cut masterpiece</p>
+                    <button class="ask-guide-btn" data-query="Tell me about Abu Simbel temple">
+                        <i class="fas fa-robot"></i> Ask AI Guide
+                    </button>
+                </div>
+            </div>
+            <div class="destination-card" data-location="valley-kings">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=400&h=300&fit=crop" alt="Valley of the Kings">
+                    <div class="card-overlay">
+                        <span class="location-tag"><i class="fas fa-map-pin"></i> Luxor</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Valley of the Kings</h3>
+                    <p>Royal tombs of Egypt's New Kingdom</p>
+                    <button class="ask-guide-btn" data-query="Tell me about the Valley of the Kings">
+                        <i class="fas fa-robot"></i> Ask AI Guide
+                    </button>
+                </div>
+            </div>
+            <div class="destination-card" data-location="sphinx">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=400&h=300&fit=crop" alt="The Sphinx">
+                    <div class="card-overlay">
+                        <span class="location-tag"><i class="fas fa-map-pin"></i> Giza</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>The Great Sphinx</h3>
+                    <p>The enigmatic guardian of the pyramids</p>
+                    <button class="ask-guide-btn" data-query="Tell me about the Great Sphinx">
+                        <i class="fas fa-robot"></i> Ask AI Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chat Section -->
+    <section id="chat" class="chat-section">
+        <div class="section-header light">
+            <div class="hieroglyph-line gold">𓅓𓂝𓎡</div>
+            <h2>Your Personal <span class="gold-text">AI Tour Guide</span></h2>
+            <p>Ask anything about Egypt's history, monuments, and travel tips</p>
+        </div>
+        
+        <div class="chat-wrapper">
+            <div class="chat-sidebar">
+                <div class="guide-profile">
+                    <div class="guide-avatar">
+                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=150&h=150&fit=crop" alt="AI Guide">
+                        <span class="online-badge"></span>
+                    </div>
+                    <h3>Horus AI</h3>
+                    <p>Your Egyptian Expert</p>
+                </div>
+                
+                <div class="mode-selector">
+                    <h4><i class="fas fa-cog"></i> Search Mode</h4>
+                    <button class="mode-btn active" data-mode="smart">
+                        <i class="fas fa-brain"></i>
+                        <span>Smart Agent</span>
+                        <small>AI decides best approach</small>
+                    </button>
+                    <button class="mode-btn" data-mode="document">
+                        <i class="fas fa-scroll"></i>
+                        <span>Documents</span>
+                        <small>Search travel guides</small>
+                    </button>
+                    <button class="mode-btn" data-mode="web">
+                        <i class="fas fa-globe"></i>
+                        <span>Web Search</span>
+                        <small>Latest information</small>
+                    </button>
+                    <button class="mode-btn" data-mode="image">
+                        <i class="fas fa-camera"></i>
+                        <span>Image Search</span>
+                        <small>Visual exploration</small>
+                    </button>
+                </div>
+
+                <div class="quick-questions">
+                    <h4><i class="fas fa-bolt"></i> Quick Questions</h4>
+                    <button class="quick-btn" data-query="What are the must-see attractions in Egypt?">
+                        <i class="fas fa-star"></i> Must-see attractions
+                    </button>
+                    <button class="quick-btn" data-query="What is the best time to visit Egypt?">
+                        <i class="fas fa-calendar"></i> Best time to visit
+                    </button>
+                    <button class="quick-btn" data-query="Tell me about Egyptian mythology">
+                        <i class="fas fa-book"></i> Egyptian mythology
+                    </button>
+                    <button class="quick-btn" data-query="What should I pack for Egypt trip?">
+                        <i class="fas fa-suitcase"></i> Packing tips
+                    </button>
                 </div>
             </div>
 
-            <div class="chat-input-container">
-                <input type="text" id="userInput" placeholder="Type your message here..." />
-                <button id="sendBtn">Send</button>
+            <div class="chat-main">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Ankh.svg/40px-Ankh.svg.png" alt="Horus AI">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-name">Horus AI</span>
+                                    <span class="message-time">Just now</span>
+                                </div>
+                                <p>Welcome, traveler! 🏺 I am Horus, your AI guide to the ancient wonders of Egypt. I can help you explore:</p>
+                                <ul class="welcome-list">
+                                    <li><i class="fas fa-pyramid"></i> Historical monuments and temples</li>
+                                    <li><i class="fas fa-map"></i> Travel tips and itineraries</li>
+                                    <li><i class="fas fa-camera-retro"></i> Beautiful images of Egypt</li>
+                                    <li><i class="fas fa-book-open"></i> Egyptian history and mythology</li>
+                                </ul>
+                                <p>How may I assist you on your journey today?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <div class="input-wrapper">
+                            <input type="text" id="userInput" placeholder="Ask about pyramids, temples, pharaohs..." />
+                            <button id="voiceBtn" class="voice-btn" title="Voice input">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                        <button id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Send</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
+    </section>
 
-        <div class="info">
-            <p><strong>Current Mode:</strong> <span id="currentMode">Smart Agent</span></p>
-            <p class="mode-description" id="modeDescription">
-                Agent automatically chooses the best tools for your query.
-            </p>
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="section-header">
+            <div class="hieroglyph-line">𓅱𓆓𓂧𓏏</div>
+            <h2>Visual <span class="gold-text">Gallery</span></h2>
+            <p>Immerse yourself in Egypt's breathtaking beauty</p>
         </div>
-    </div>
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <img src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=800&h=600&fit=crop" alt="Sunset at Pyramids">
+                <div class="gallery-overlay">
+                    <h4>Sunset at Giza</h4>
+                    <p>Golden hour magic</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1608835291093-394b0c943a75?w=400&h=300&fit=crop" alt="Nile River">
+                <div class="gallery-overlay">
+                    <h4>The Nile</h4>
+                    <p>Lifeblood of Egypt</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1594283380807-e0f00b06d5e5?w=400&h=300&fit=crop" alt="Egyptian Museum">
+                <div class="gallery-overlay">
+                    <h4>Egyptian Museum</h4>
+                    <p>Treasures within</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1569230516306-5a8cb5586399?w=400&h=300&fit=crop" alt="Hieroglyphics">
+                <div class="gallery-overlay">
+                    <h4>Hieroglyphics</h4>
+                    <p>Ancient writings</p>
+                </div>
+            </div>
+            <div class="gallery-item tall">
+                <img src="https://images.unsplash.com/photo-1568322503432-32096e8396f1?w=400&h=600&fit=crop" alt="Temple Columns">
+                <div class="gallery-overlay">
+                    <h4>Temple Columns</h4>
+                    <p>Architectural marvels</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=400&h=300&fit=crop" alt="Desert Landscape">
+                <div class="gallery-overlay">
+                    <h4>Desert Vista</h4>
+                    <p>Endless horizons</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-header light">
+            <div class="hieroglyph-line gold">𓎟𓎟𓎟</div>
+            <h2>Why Choose <span class="gold-text">Egyptian Legacy</span></h2>
+            <p>Your ultimate companion for exploring Egypt</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI-Powered Guide</h3>
+                <p>Get instant answers to any question about Egypt's history, culture, and travel tips</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h3>Multi-Language</h3>
+                <p>Communicate in your preferred language for a seamless experience</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-images"></i>
+                </div>
+                <h3>Visual Search</h3>
+                <p>Discover stunning images of monuments, artifacts, and landscapes</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>24/7 Available</h3>
+                <p>Access your personal guide anytime, anywhere in the world</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Rich Knowledge</h3>
+                <p>Access comprehensive information from historical documents and live web data</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <h3>Travel Planning</h3>
+                <p>Get personalized recommendations for your Egyptian adventure</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <div class="about-text">
+                <div class="hieroglyph-line">𓇾𓈖𓏤𓊖</div>
+                <h2>About <span class="gold-text">Egyptian Legacy</span></h2>
+                <p class="lead">Experience Egypt like never before with our cutting-edge AI tour guide technology.</p>
+                <p>Egyptian Legacy combines the mystique of ancient Egypt with modern artificial intelligence to create an immersive travel companion. Whether you're planning your first visit or are a seasoned Egyptophile, our AI guide Horus is here to enrich your journey.</p>
+                <p>Our system draws from extensive historical documents, real-time web information, and a vast image database to provide comprehensive answers to all your questions about the land of the pharaohs.</p>
+                <div class="about-stats">
+                    <div class="about-stat">
+                        <i class="fas fa-monument"></i>
+                        <span class="number">150+</span>
+                        <span class="label">Sites Covered</span>
+                    </div>
+                    <div class="about-stat">
+                        <i class="fas fa-users"></i>
+                        <span class="number">10K+</span>
+                        <span class="label">Happy Travelers</span>
+                    </div>
+                    <div class="about-stat">
+                        <i class="fas fa-star"></i>
+                        <span class="number">4.9</span>
+                        <span class="label">Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=600&h=700&fit=crop" alt="Pyramids">
+                <div class="image-frame"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Ankh.svg/60px-Ankh.svg.png" alt="Ankh">
+                <h3>Egyptian Legacy</h3>
+                <p>Your gateway to ancient wonders</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Explore</h4>
+                    <a href="#destinations">Destinations</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#chat">AI Guide</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <a href="#">Travel Tips</a>
+                    <a href="#">History</a>
+                    <a href="#">Culture</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="hieroglyph-decoration">𓂀 𓃭 𓆣 𓇳 𓏤 𓃹 𓅃 𓆙</div>
+            <p>&copy; 2025 Egyptian Legacy. Crafted with <i class="fas fa-heart gold-text"></i> for travelers</p>
+        </div>
+    </footer>
+
+    <!-- Decorative Egyptian Pattern Bottom -->
+    <div class="egyptian-border bottom"></div>
 
     <script src="{% static 'js/chat.js' %}"></script>
 </body>

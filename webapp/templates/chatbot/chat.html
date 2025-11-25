@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Chat with Pharaoh AI - Your Egyptian Guide{% endblock %}
+
+{% block body_class %}chat-page-body{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hide footer and borders on chat page */
+    .chat-page-body .footer,
+    .chat-page-body .egyptian-border.bottom,
+    .chat-page-body .floating-chat-btn {
+        display: none !important;
+    }
+    .chat-page-body {
+        overflow: hidden;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="chat-page">
+    <div class="chat-layout">
+        <!-- Sidebar -->
+        <aside class="chat-sidebar" id="chat-sidebar">
+            <div class="sidebar-header">
+                <div class="guide-profile">
+                    <div class="guide-avatar">
+                        <span class="avatar-hieroglyph">𓂀</span>
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div class="guide-info">
+                        <h3>Pharaoh AI</h3>
+                        <span class="status">Your Egyptian Expert</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h4><i class="fas fa-sliders-h"></i> Search Mode</h4>
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="smart" title="AI automatically chooses the best approach">
+                        <i class="fas fa-brain"></i>
+                        <span class="mode-name">Smart Agent</span>
+                        <span class="mode-desc">AI decides best approach</span>
+                    </button>
+                    <button class="mode-btn" data-mode="document" title="Search through historical documents">
+                        <i class="fas fa-scroll"></i>
+                        <span class="mode-name">Documents</span>
+                        <span class="mode-desc">Search knowledge base</span>
+                    </button>
+                    <button class="mode-btn" data-mode="web" title="Search the web for latest information">
+                        <i class="fas fa-globe"></i>
+                        <span class="mode-name">Web Search</span>
+                        <span class="mode-desc">Find online content</span>
+                    </button>
+                    <button class="mode-btn" data-mode="image" title="Search for images">
+                        <i class="fas fa-images"></i>
+                        <span class="mode-name">Image Search</span>
+                        <span class="mode-desc">Find visual content</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h4><i class="fas fa-lightbulb"></i> Quick Topics</h4>
+                <div class="quick-topics">
+                    <button class="topic-btn" data-query="Tell me about the Pyramids of Giza">
+                        <i class="fas fa-mountain"></i> Pyramids
+                    </button>
+                    <button class="topic-btn" data-query="Who were the most famous pharaohs?">
+                        <i class="fas fa-crown"></i> Pharaohs
+                    </button>
+                    <button class="topic-btn" data-query="Explain Egyptian mummification process">
+                        <i class="fas fa-user-injured"></i> Mummification
+                    </button>
+                    <button class="topic-btn" data-query="Tell me about Egyptian hieroglyphics">
+                        <i class="fas fa-language"></i> Hieroglyphics
+                    </button>
+                    <button class="topic-btn" data-query="What was daily life like in ancient Egypt?">
+                        <i class="fas fa-home"></i> Daily Life
+                    </button>
+                    <button class="topic-btn" data-query="Tell me about Egyptian gods and mythology">
+                        <i class="fas fa-sun"></i> Mythology
+                    </button>
+                    <button class="topic-btn" data-query="What is the Valley of the Kings?">
+                        <i class="fas fa-map-marker-alt"></i> Valley of Kings
+                    </button>
+                    <button class="topic-btn" data-query="Tell me about Cleopatra">
+                        <i class="fas fa-female"></i> Cleopatra
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h4><i class="fas fa-history"></i> Chat History</h4>
+                <div class="chat-history" id="chat-history">
+                    <p class="empty-history">Your conversation history will appear here</p>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-sm" id="clear-chat">
+                    <i class="fas fa-trash-alt"></i> Clear Chat
+                </button>
+                <button class="btn btn-outline btn-sm" id="export-chat">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Mobile Sidebar Toggle -->
+        <button class="sidebar-toggle" id="sidebar-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <h2><span class="hieroglyph">𓂀</span> Ask Pharaoh AI</h2>
+                    <p>Your questions about Egypt, answered with historical accuracy</p>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-btn" id="toggle-theme" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="action-btn" id="chat-settings" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <!-- Welcome Message -->
+                <div class="message ai welcome-message">
+                    <div class="message-avatar">
+                        <span class="avatar-hieroglyph">𓂀</span>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Pharaoh AI</span>
+                            <span class="message-time">Just now</span>
+                        </div>
+                        <div class="message-text">
+                            <p><strong>Welcome, traveler! 🏛️</strong></p>
+                            <p>I am Pharaoh AI, your personal guide to the mysteries of Ancient Egypt. I can help you with:</p>
+                            <ul>
+                                <li>🔍 <strong>Historical Questions</strong> - Pharaohs, dynasties, battles, and events</li>
+                                <li>🏛️ <strong>Monument Information</strong> - Pyramids, temples, and tombs</li>
+                                <li>🖼️ <strong>Visual Discovery</strong> - Images of artifacts and sites</li>
+                                <li>📚 <strong>Cultural Insights</strong> - Daily life, religion, and mythology</li>
+                            </ul>
+                            <p>What mysteries of Egypt shall we explore today?</p>
+                        </div>
+                        <div class="message-actions">
+                            <span class="source-badge"><i class="fas fa-robot"></i> AI Guide</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Typing Indicator -->
+            <div class="typing-indicator hidden" id="typing-indicator">
+                <div class="message-avatar">
+                    <span class="avatar-hieroglyph">𓂀</span>
+                </div>
+                <div class="typing-content">
+                    <span class="typing-text">Pharaoh AI is consulting the ancient texts</span>
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="chat-input" 
+                        placeholder="Ask about pyramids, pharaohs, or Egyptian history..."
+                        rows="1"
+                        maxlength="2000"
+                    ></textarea>
+                    <div class="input-actions">
+                        <span class="char-count"><span id="char-count">0</span>/2000</span>
+                        <button class="send-btn" id="send-btn" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-hints">
+                    <span class="hint"><i class="fas fa-keyboard"></i> Press Enter to send, Shift+Enter for new line</span>
+                    <span class="current-mode" id="current-mode">Mode: <strong>Smart Agent</strong></span>
+                </div>
+            </div>
+        </main>
+    </div>
+</section>
+
+<!-- Image Gallery Modal -->
+<div class="image-gallery-modal hidden" id="image-gallery-modal">
+    <div class="gallery-overlay"></div>
+    <div class="gallery-content">
+        <button class="gallery-close" id="gallery-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Images will be inserted here -->
+        </div>
+    </div>
+</div>
+
+<!-- Save to Notebook Modal -->
+<div class="save-modal hidden" id="save-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-bookmark"></i> Save to Notebook</h3>
+            <button class="modal-close" id="save-modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="save-title">Title</label>
+                <input type="text" id="save-title" placeholder="Enter a title for this note">
+            </div>
+            <div class="form-group">
+                <label for="save-notes">Additional Notes</label>
+                <textarea id="save-notes" placeholder="Add your own notes..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <div class="category-selector">
+                    <button class="cat-btn active" data-category="insight">
+                        <i class="fas fa-lightbulb"></i> Insight
+                    </button>
+                    <button class="cat-btn" data-category="site">
+                        <i class="fas fa-map-marker-alt"></i> Site
+                    </button>
+                    <button class="cat-btn" data-category="image">
+                        <i class="fas fa-image"></i> Image
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="save-cancel">Cancel</button>
+            <button class="btn btn-gold" id="save-confirm">
+                <i class="fas fa-save"></i> Save to Notebook
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}

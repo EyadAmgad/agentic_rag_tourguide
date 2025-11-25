@@ -1,0 +1,357 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Virtual Tour - Explore Egyptian Sites{% endblock %}
+
+{% block content %}
+<section class="virtual-tour-page">
+    <!-- Hero -->
+    <div class="tour-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hieroglyph-decoration">𓊖 𓏤 𓂋 𓏏 𓊖</div>
+            <h1>Virtual <span class="gold-text">Tour</span></h1>
+            <p>Explore Egypt's greatest monuments from anywhere in the world</p>
+        </div>
+    </div>
+    
+    <!-- Interactive Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="hieroglyph-line">𓊖𓏤𓂋</div>
+                <h2>Interactive <span class="gold-text">Map</span></h2>
+                <p>Click on any marker to explore that site</p>
+            </div>
+            
+            <div class="map-container">
+                <div class="egypt-map" id="egypt-map">
+                    <!-- SVG Map of Egypt -->
+                    <svg viewBox="0 0 400 500" class="map-svg">
+                        <!-- Egypt outline (simplified) -->
+                        <path class="egypt-outline" d="M100,50 L300,50 L350,150 L320,250 L280,350 L200,480 L120,350 L80,250 L50,150 Z" fill="#F5E6D3" stroke="#D4AF37" stroke-width="2"/>
+                        
+                        <!-- Nile River -->
+                        <path class="nile-river" d="M200,60 Q210,150 200,200 Q190,280 200,350 Q210,420 200,480" fill="none" stroke="#2E86AB" stroke-width="4" stroke-linecap="round"/>
+                        
+                        <!-- Mediterranean Sea Label -->
+                        <text x="200" y="40" text-anchor="middle" class="map-label sea">Mediterranean Sea</text>
+                    </svg>
+                    
+                    <!-- Map Markers -->
+                    <div class="map-markers">
+                        <button class="map-marker" data-site="alexandria" style="top: 12%; left: 42%;" title="Alexandria">
+                            <span class="marker-dot"></span>
+                            <span class="marker-label">Alexandria</span>
+                        </button>
+                        
+                        <button class="map-marker featured" data-site="giza" style="top: 22%; left: 40%;" title="Giza Pyramids">
+                            <span class="marker-dot"></span>
+                            <span class="marker-label">Giza</span>
+                        </button>
+                        
+                        <button class="map-marker" data-site="cairo" style="top: 25%; left: 45%;" title="Cairo">
+                            <span class="marker-dot"></span>
+                            <span class="marker-label">Cairo</span>
+                        </button>
+                        
+                        <button class="map-marker" data-site="saqqara" style="top: 28%; left: 42%;" title="Saqqara">
+                            <span class="marker-dot"></span>
+                            <span class="marker-label">Saqqara</span>
+                        </button>
+                        
+                        <button class="map-marker featured" data-site="luxor" style="top: 55%; left: 52%;" title="Luxor">
+                            <span class="marker-dot"></span>
+                            <span class="marker-label">Luxor</span>
+                        </button>
+                        
+                        <button class="map-marker" data-site="karnak" style="top: 53%; left: 55%;" title="Karnak Temple">
+                            <span class="marker-dot"></span>
+                            <span class="marker-label">Karnak</span>
+                        </button>
+                        
+                        <button class="map-marker" data-site="valley-kings" style="top: 56%; left: 48%;" title="Valley of the Kings">
+                            <span class="marker-dot"></span>
+                            <span class="marker-label">Valley of Kings</span>
+                        </button>
+                        
+                        <button class="map-marker" data-site="aswan" style="top: 72%; left: 55%;" title="Aswan">
+                            <span class="marker-dot"></span>
+                            <span class="marker-label">Aswan</span>
+                        </button>
+                        
+                        <button class="map-marker featured" data-site="abu-simbel" style="top: 85%; left: 50%;" title="Abu Simbel">
+                            <span class="marker-dot"></span>
+                            <span class="marker-label">Abu Simbel</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Site Detail Panel -->
+                <div class="site-detail-panel" id="site-panel">
+                    <div class="panel-placeholder">
+                        <div class="placeholder-icon">🗺️</div>
+                        <h3>Select a Site</h3>
+                        <p>Click on any marker on the map to explore that location</p>
+                    </div>
+                    
+                    <!-- Site details will be inserted here dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sites Grid Section -->
+    <section class="sites-grid-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="hieroglyph-line">𓉐𓏤𓂋</div>
+                <h2>All <span class="gold-text">Sites</span></h2>
+                <p>Browse all available destinations</p>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="sites-filter">
+                <button class="filter-btn active" data-filter="all">All Sites</button>
+                <button class="filter-btn" data-filter="pyramid">Pyramids</button>
+                <button class="filter-btn" data-filter="temple">Temples</button>
+                <button class="filter-btn" data-filter="tomb">Tombs</button>
+                <button class="filter-btn" data-filter="city">Cities</button>
+            </div>
+            
+            <div class="sites-grid" id="sites-grid">
+                <!-- Giza -->
+                <div class="site-card" data-type="pyramid" data-site="giza">
+                    <div class="site-image">
+                        <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=500&h=350&fit=crop" 
+                             alt="Pyramids of Giza" loading="lazy">
+                        <span class="site-type">Pyramid Complex</span>
+                    </div>
+                    <div class="site-info">
+                        <h3>Pyramids of Giza</h3>
+                        <div class="site-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Giza</span>
+                            <span><i class="fas fa-calendar"></i> 2560 BCE</span>
+                        </div>
+                        <p>The only surviving wonder of the ancient world, including the Great Pyramid of Khufu.</p>
+                        <div class="site-actions">
+                            <a href="{% url 'chat_page' %}?q=Give me a complete guide to the Pyramids of Giza" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                            <button class="btn btn-outline btn-sm view-gallery" data-site="giza">
+                                <i class="fas fa-images"></i> Gallery
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sphinx -->
+                <div class="site-card" data-type="monument" data-site="sphinx">
+                    <div class="site-image">
+                        <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=500&h=350&fit=crop" 
+                             alt="Great Sphinx" loading="lazy">
+                        <span class="site-type">Monument</span>
+                    </div>
+                    <div class="site-info">
+                        <h3>The Great Sphinx</h3>
+                        <div class="site-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Giza</span>
+                            <span><i class="fas fa-calendar"></i> ~2500 BCE</span>
+                        </div>
+                        <p>The enigmatic limestone statue with the body of a lion and head of a human.</p>
+                        <div class="site-actions">
+                            <a href="{% url 'chat_page' %}?q=Tell me about the mysteries of the Great Sphinx" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                            <button class="btn btn-outline btn-sm view-gallery" data-site="sphinx">
+                                <i class="fas fa-images"></i> Gallery
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Luxor Temple -->
+                <div class="site-card" data-type="temple" data-site="luxor">
+                    <div class="site-image">
+                        <img src="https://images.unsplash.com/photo-1568322503432-32096e8396f1?w=500&h=350&fit=crop" 
+                             alt="Luxor Temple" loading="lazy">
+                        <span class="site-type">Temple</span>
+                    </div>
+                    <div class="site-info">
+                        <h3>Luxor Temple</h3>
+                        <div class="site-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Luxor</span>
+                            <span><i class="fas fa-calendar"></i> 1400 BCE</span>
+                        </div>
+                        <p>A large Ancient Egyptian temple complex on the east bank of the Nile.</p>
+                        <div class="site-actions">
+                            <a href="{% url 'chat_page' %}?q=Tell me everything about Luxor Temple" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                            <button class="btn btn-outline btn-sm view-gallery" data-site="luxor">
+                                <i class="fas fa-images"></i> Gallery
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Karnak -->
+                <div class="site-card" data-type="temple" data-site="karnak">
+                    <div class="site-image">
+                        <img src="https://images.unsplash.com/photo-1608329597095-6dfacbb13a95?w=500&h=350&fit=crop" 
+                             alt="Karnak Temple" loading="lazy">
+                        <span class="site-type">Temple Complex</span>
+                    </div>
+                    <div class="site-info">
+                        <h3>Karnak Temple</h3>
+                        <div class="site-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Luxor</span>
+                            <span><i class="fas fa-calendar"></i> 2055 BCE</span>
+                        </div>
+                        <p>The largest religious building ever constructed, developed over 2,000 years.</p>
+                        <div class="site-actions">
+                            <a href="{% url 'chat_page' %}?q=Explain the Karnak Temple complex" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                            <button class="btn btn-outline btn-sm view-gallery" data-site="karnak">
+                                <i class="fas fa-images"></i> Gallery
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Valley of the Kings -->
+                <div class="site-card" data-type="tomb" data-site="valley-kings">
+                    <div class="site-image">
+                        <img src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=500&h=350&fit=crop" 
+                             alt="Valley of the Kings" loading="lazy">
+                        <span class="site-type">Royal Necropolis</span>
+                    </div>
+                    <div class="site-info">
+                        <h3>Valley of the Kings</h3>
+                        <div class="site-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Luxor</span>
+                            <span><i class="fas fa-calendar"></i> 1539-1075 BCE</span>
+                        </div>
+                        <p>Royal burial ground with 63 tombs, including Tutankhamun's famous tomb.</p>
+                        <div class="site-actions">
+                            <a href="{% url 'chat_page' %}?q=Tell me about the Valley of the Kings and its tombs" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                            <button class="btn btn-outline btn-sm view-gallery" data-site="valley-kings">
+                                <i class="fas fa-images"></i> Gallery
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Abu Simbel -->
+                <div class="site-card" data-type="temple" data-site="abu-simbel">
+                    <div class="site-image">
+                        <img src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=500&h=350&fit=crop" 
+                             alt="Abu Simbel" loading="lazy">
+                        <span class="site-type">Rock Temple</span>
+                    </div>
+                    <div class="site-info">
+                        <h3>Abu Simbel</h3>
+                        <div class="site-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Aswan</span>
+                            <span><i class="fas fa-calendar"></i> 1264 BCE</span>
+                        </div>
+                        <p>Ramesses II's magnificent rock-cut temples, relocated in a UNESCO rescue operation.</p>
+                        <div class="site-actions">
+                            <a href="{% url 'chat_page' %}?q=Tell me about Abu Simbel temples" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                            <button class="btn btn-outline btn-sm view-gallery" data-site="abu-simbel">
+                                <i class="fas fa-images"></i> Gallery
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Saqqara -->
+                <div class="site-card" data-type="pyramid" data-site="saqqara">
+                    <div class="site-image">
+                        <img src="https://images.unsplash.com/photo-1591979275649-f5f02c0fd085?w=500&h=350&fit=crop" 
+                             alt="Step Pyramid of Saqqara" loading="lazy">
+                        <span class="site-type">Pyramid</span>
+                    </div>
+                    <div class="site-info">
+                        <h3>Step Pyramid of Djoser</h3>
+                        <div class="site-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Saqqara</span>
+                            <span><i class="fas fa-calendar"></i> 2667 BCE</span>
+                        </div>
+                        <p>The oldest complete stone building complex known in history.</p>
+                        <div class="site-actions">
+                            <a href="{% url 'chat_page' %}?q=Tell me about the Step Pyramid at Saqqara" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                            <button class="btn btn-outline btn-sm view-gallery" data-site="saqqara">
+                                <i class="fas fa-images"></i> Gallery
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Alexandria -->
+                <div class="site-card" data-type="city" data-site="alexandria">
+                    <div class="site-image">
+                        <img src="https://images.unsplash.com/photo-1572276596237-5db2c3e16c5d?w=500&h=350&fit=crop" 
+                             alt="Alexandria" loading="lazy">
+                        <span class="site-type">Ancient City</span>
+                    </div>
+                    <div class="site-info">
+                        <h3>Alexandria</h3>
+                        <div class="site-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Mediterranean</span>
+                            <span><i class="fas fa-calendar"></i> 331 BCE</span>
+                        </div>
+                        <p>Founded by Alexander the Great, home to the legendary Library and Lighthouse.</p>
+                        <div class="site-actions">
+                            <a href="{% url 'chat_page' %}?q=Tell me about ancient Alexandria and its wonders" class="btn btn-gold btn-sm">
+                                <i class="fas fa-robot"></i> Ask AI
+                            </a>
+                            <button class="btn btn-outline btn-sm view-gallery" data-site="alexandria">
+                                <i class="fas fa-images"></i> Gallery
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Plan Your Trip Section -->
+    <section class="plan-trip">
+        <div class="container">
+            <div class="plan-content">
+                <div class="hieroglyph-decoration">𓊖 𓏤 𓂋 𓏏</div>
+                <h2>Planning a Trip to Egypt?</h2>
+                <p>Ask Pharaoh AI for personalized travel recommendations, best times to visit, and practical tips.</p>
+                <a href="{% url 'chat_page' %}?q=I'm planning a trip to Egypt. What sites should I visit and what tips do you have?" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plane"></i> Get Travel Advice
+                </a>
+            </div>
+        </div>
+    </section>
+</section>
+
+<!-- Site Detail Modal -->
+<div class="site-modal hidden" id="site-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="modal-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-body" id="modal-body">
+            <!-- Site details will be inserted here -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/virtual-tour.js' %}"></script>
+{% endblock %}
